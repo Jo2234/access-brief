@@ -31,6 +31,12 @@ function resetReview() {
   updateReport();
 }
 
+function scoreLabel(share) {
+  if (share < 0.001) return '<0.1';
+  if (share > 0.999) return '>99.9';
+  return (share * 100).toFixed(1);
+}
+
 function line(tag, text, className) {
   const item = document.createElement(tag);
   item.textContent = text;
@@ -83,7 +89,7 @@ element('input-form').addEventListener('submit', event => {
   element('scores').replaceChildren(...result.scores.map(score => {
     const row = line('li', '');
     row.append(line('span', categories.find(item => item.id === score.id).label),
-      line('span', score.share < 0.001 ? '<0.1' : (score.share * 100).toFixed(1)));
+      line('span', scoreLabel(score.share)));
     return row;
   }));
   element('empty').hidden = true;
