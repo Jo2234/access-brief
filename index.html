@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Turn a free-text accessibility report into a reviewed handoff.">
+  <title>Access Brief</title>
+  <link rel="stylesheet" href="app/style.css">
+  <script type="module" src="app/main.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">↗</span> Access Brief</a>
+      <a class="about-link" href="#how">How it works <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span aria-hidden="true"></span> Accessibility report triage</p>
+      <h1 id="title">From report<br>to <em>action.</em></h1>
+      <p class="lede">Turn a free-text accessibility report into a clear handoff for the right facilities team. Review every suggestion before copying it.</p>
+    </section>
+    <section class="workspace" aria-label="Report workspace">
+      <form id="input-form" class="card intake">
+        <div class="card-heading"><h2>Describe the issue</h2><span class="step-icon" aria-hidden="true">✎</span></div>
+        <div class="samples">
+          <span>Synthetic examples</span>
+          <div id="examples" role="group" aria-label="Load a synthetic example"></div>
+        </div>
+        <label for="description">What happened?</label>
+        <textarea required maxlength="1500" id="description" rows="5" placeholder="Describe what prevented access…"></textarea>
+        <div class="field-meta"><span>Leave out names and contact details.</span><span id="count">0 / 1500</span></div>
+        <label for="location">Location <small>optional</small></label>
+        <input id="location" type="text" maxlength="140" placeholder="Building, floor or nearest landmark">
+        <div class="form-actions"><button class="primary" type="submit">Analyze report <span aria-hidden="true">→</span></button><button type="button" class="plain" id="clear">Clear</button></div>
+      </form>
+      <section class="card review" aria-labelledby="review-heading">
+        <div class="card-heading"><h2 id="review-heading">Review the handoff</h2><span class="step-icon" aria-hidden="true">↳</span></div>
+        <p id="analysis-status" class="analysis-status" role="status"></p>
+        <div class="empty" id="empty"><span class="empty-icon" aria-hidden="true">↳</span><h3>Ready for a report</h3><p>Analyze a description to see suggested routing and the language that influenced it.</p></div>
+        <div id="result" hidden>
+          <p id="suggestion" class="suggestion"></p>
+          <div id="feedback"></div>
+          <details id="explanation"><summary>Why this suggestion?</summary><div id="cues" class="cues"></div><ul id="scores" class="scores"></ul><p>Relative scores share 100 points across the five categories. The scores are uncalibrated.</p></details>
+          <label for="category">Confirm or change category</label>
+          <select id="category"><option value="">Choose a category…</option></select>
+          <p id="route" class="route"></p>
+          <button class="primary" id="copy" disabled type="button">Copy reviewed handoff <span aria-hidden="true">↗</span></button>
+          <p id="copy-status" role="status"></p>
+          <details id="preview" hidden><summary>View report text</summary><pre id="handoff"></pre></details>
+        </div>
+      </section>
+    </section>
+    <details class="about" id="how"><summary>How it works</summary><p>A small text classifier learns word patterns from 60 synthetic examples. It compares five issue types and flags sparse or conflicting evidence for review. It processes descriptions in the page, without storage or a backend. It supports English and one primary issue per report. Review the suggested team against your local reporting process.</p><p><a href="https://github.com/Jo2234/access-brief">Source and evaluation</a></p></details>
+  </main>
+</body>
+</html>
